@@ -9,6 +9,16 @@ decide looks at the room, the memory and past experience, then picks one action.
 check_rules looks for problems with an action, like entering the kitchen, repeating a failed move or running out of actions.
 I used plain rules because they are easier for me to follow and test.
 
+```mermaid
+flowchart TD
+    A[Instruction] --> B[parse_mission]
+    B --> C[decide: action chooser]
+    D[Observation, memory, past experience] --> C
+    C --> E{check_rules}
+    E -->|no problems| F[One action]
+    E -->|problem| G[Another safe action] --> F
+```
+
 ## Results
 | | Normal | Failed-move check off |
 |---|---|---|
