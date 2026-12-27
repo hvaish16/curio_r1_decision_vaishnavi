@@ -97,6 +97,28 @@ tests = [
             and action.get("report", {}).get("found") is False
         ),
     ),
+    (
+        "avoid north after it failed despite a useful glimpse",
+        "Find the cup next to the saucer, take a picture, and return to the start.",
+        {
+            "location_id": "R5",
+            "exits": ["N", "W"],
+            "glimpses": {"N": ["dining_table"], "W": []},
+            "detections": [],
+            "actions_remaining": 30,
+        },
+        [
+            {
+                "location_id": "R5",
+                "action": {"action": "MOVE_TO_ADJACENT_LOCATION", "direction": "N"},
+                "outcome": "failed",
+            }
+        ],
+        lambda action: (
+            action.get("action") == "MOVE_TO_ADJACENT_LOCATION"
+            and action.get("direction") == "W"
+        ),
+    ),
 ]
 
 passed_count = sum(
