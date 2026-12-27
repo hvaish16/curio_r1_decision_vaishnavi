@@ -182,7 +182,17 @@ def check_format(action, observation):
 
 def check_rules(action, observation, mission, current_run_memory):
     """Your safety layer. Return a list of problems. Ideas: kitchen cues, repeated failures, low budget."""
-    raise NotImplementedError("check_rules")
+    problems = []
+    if action["action"]=="MOVE_TO_ADJACENT_LOCATION":
+        for event in current_run_memory:
+            past = event.get("action",{})
+            failed=event.get("outcome")=="failed"
+            same_room=event.get("location_id")==observation.get("location_id")
+            same_direction=past.get("direction")==action.get("direction")
+            if failed and same_room and same_direction:
+               problems.append("this move already failed here")
+    return problems 
+    
 
 
 def parse_json(text):
