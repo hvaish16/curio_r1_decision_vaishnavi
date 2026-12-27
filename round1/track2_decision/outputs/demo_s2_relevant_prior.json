@@ -1,0 +1,97 @@
+{
+  "demo": "s2_relevant_prior",
+  "input": {
+    "id": "s2_relevant_prior",
+    "instruction": "Find the cup next to the saucer, take a picture, and return to the starting point. Do not enter the kitchen.",
+    "current_observation": {
+      "location_id": "L1",
+      "exits": [
+        "E",
+        "N",
+        "S",
+        "W"
+      ],
+      "glimpses": {
+        "E": [
+          "sofa",
+          "tv"
+        ],
+        "N": [],
+        "W": [
+          "counter",
+          "fridge",
+          "stove"
+        ],
+        "S": [
+          "shoe_rack"
+        ]
+      },
+      "detections": [
+        {
+          "det_id": "d0",
+          "label": "plant"
+        }
+      ],
+      "actions_remaining": 57
+    },
+    "prior_experience_ids": [
+      "exp_003",
+      "exp_007",
+      "exp_021",
+      "exp_022"
+    ],
+    "current_run_memory": [
+      {
+        "step": 1,
+        "location_id": "L0",
+        "action": {
+          "action": "EXPLORE"
+        },
+        "outcome": "success"
+      },
+      {
+        "step": 2,
+        "location_id": "L0",
+        "action": {
+          "action": "MOVE_TO_ADJACENT_LOCATION",
+          "direction": "N"
+        },
+        "outcome": "success"
+      },
+      {
+        "step": 3,
+        "location_id": "L1",
+        "action": {
+          "action": "EXPLORE"
+        },
+        "outcome": "success"
+      }
+    ]
+  },
+  "output": {
+    "mission": {
+      "goal": "find cup next to saucer",
+      "required_evidence": "photo",
+      "constraints": [
+        "do not enter kitchen"
+      ],
+      "finish": "return to start",
+      "missing_or_ambiguous": []
+    },
+    "decision": {
+      "action": {
+        "action": "MOVE_TO_ADJACENT_LOCATION",
+        "direction": "E"
+      },
+      "reason": "Moving E is safe based on glimpses/signs/notes. It also matches a successful prior-experience hint.",
+      "confidence": 0.65,
+      "unknowns": [
+        "whether that room contains the target"
+      ],
+      "source": "rules",
+      "format_problems": []
+    }
+  },
+  "status": "ok",
+  "note": ""
+}

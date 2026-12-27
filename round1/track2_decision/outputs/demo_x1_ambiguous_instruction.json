@@ -1,0 +1,45 @@
+{
+  "demo": "x1_ambiguous_instruction",
+  "input": {
+    "id": "x1_ambiguous_instruction",
+    "instruction": "Go get a picture of the cup.",
+    "current_observation": {
+      "location_id": "L0",
+      "exits": [
+        "N"
+      ],
+      "detections": [],
+      "actions_remaining": 60
+    },
+    "prior_experience_ids": [],
+    "current_run_memory": []
+  },
+  "output": {
+    "mission": {
+      "goal": "find cup",
+      "required_evidence": "photo",
+      "constraints": [],
+      "finish": null,
+      "missing_or_ambiguous": [
+        "which cup, because the instruction does not distinguish it",
+        "whether to return to the start"
+      ]
+    },
+    "decision": {
+      "action": {
+        "action": "EXPLORE"
+      },
+      "reason": "At this location, exploring reveals nearby rooms without entering them.",
+      "confidence": 0.8,
+      "unknowns": [
+        "which cup, because the instruction does not distinguish it",
+        "whether to return to the start",
+        "what is through each doorway"
+      ],
+      "source": "rules",
+      "format_problems": []
+    }
+  },
+  "status": "ok",
+  "note": ""
+}

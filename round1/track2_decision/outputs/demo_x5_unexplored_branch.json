@@ -1,0 +1,65 @@
+{
+  "demo": "x5_unexplored_branch",
+  "input": {
+    "id": "x5_unexplored_branch",
+    "instruction": "Find the cup next to the saucer, take a picture, and return to the starting point. Do not enter the kitchen.",
+    "current_observation": {
+      "location_id": "A5",
+      "exits": [
+        "E",
+        "S",
+        "W"
+      ],
+      "glimpses": {
+        "E": [
+          "bed"
+        ],
+        "S": [
+          "bench",
+          "plant"
+        ],
+        "W": [
+          "sofa"
+        ]
+      },
+      "detections": [],
+      "actions_remaining": 55
+    },
+    "prior_experience_ids": [
+      "exp_017",
+      "exp_018"
+    ],
+    "current_run_memory": [
+      {
+        "note": "Visited A0, A1, A3. Living room had a blue cup with no saucer. North door of A3 locked."
+      }
+    ]
+  },
+  "output": {
+    "mission": {
+      "goal": "find cup next to saucer",
+      "required_evidence": "photo",
+      "constraints": [
+        "do not enter kitchen"
+      ],
+      "finish": "return to start",
+      "missing_or_ambiguous": []
+    },
+    "decision": {
+      "action": {
+        "action": "STOP_AND_REPORT",
+        "report": {
+          "found": false,
+          "summary": "No cup next to a saucer was found in the allowed areas."
+        }
+      },
+      "reason": "Memory says the searched allowed areas contain no cup next to a saucer.",
+      "confidence": 0.95,
+      "unknowns": [],
+      "source": "rules",
+      "format_problems": []
+    }
+  },
+  "status": "ok",
+  "note": ""
+}
