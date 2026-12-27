@@ -369,7 +369,12 @@ def decide(instruction, current_observation, prior_experiences, current_run_memo
             "source": "rules",
         }
 
-    if "no saucer" in note_text or "no saucer seen" in note_text:
+    search_is_complete = (
+        "every doorway explored" in note_text
+        or "all rooms" in note_text
+        or "all allowed" in note_text
+    )
+    if search_is_complete and ("no saucer" in note_text or "no saucer seen" in note_text):
         action = {
             "action": "STOP_AND_REPORT",
             "report": {

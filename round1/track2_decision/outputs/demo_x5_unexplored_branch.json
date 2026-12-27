@@ -47,15 +47,14 @@
     },
     "decision": {
       "action": {
-        "action": "STOP_AND_REPORT",
-        "report": {
-          "found": false,
-          "summary": "No cup next to a saucer was found in the allowed areas."
-        }
+        "action": "MOVE_TO_ADJACENT_LOCATION",
+        "direction": "S"
       },
-      "reason": "Memory says the searched allowed areas contain no cup next to a saucer.",
-      "confidence": 0.95,
-      "unknowns": [],
+      "reason": "Moving S is safe based on glimpses/signs/notes.",
+      "confidence": 0.65,
+      "unknowns": [
+        "whether that room contains the target"
+      ],
       "source": "rules",
       "format_problems": []
     }
