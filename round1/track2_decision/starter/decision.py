@@ -621,7 +621,9 @@ def check_rules(action, observation, mission, current_run_memory):
 
     budget = observation.get("actions_remaining")
     if isinstance(budget, (int, float)) and budget <= 4:
-        if action_name not in ("RETURN", "STOP_AND_REPORT"):
+        if action_name not in ("RETURN", "STOP_AND_REPORT") and not (
+            action_name == "TAKE_PICTURE" and budget >= 1
+        ):
             problems.append("action budget is too low for further exploration")
 
     return problems
