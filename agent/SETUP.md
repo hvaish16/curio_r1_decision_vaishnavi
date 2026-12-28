@@ -10,7 +10,7 @@
 Exact commands, from a fresh clone:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/curio_r1_decision_vaishnavi.git
+git clone https://github.com/hvaish16/curio_r1_decision_vaishnavi.git
 cd curio_r1_decision_vaishnavi
 python -m pip install -r requirements.txt
 python smoke_test.py
