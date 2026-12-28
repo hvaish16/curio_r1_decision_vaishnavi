@@ -29,4 +29,4 @@ No model or mock. Plain Python rules.
 - Differently worded search notes may not be understood (test 4 fails).
 
 ## Screen recording
-LINK HERE
+[LINK HERE](https://drive.google.com/file/d/18nQuQqsdAMJWdxJov_iFpy1bjif6MjQC/view?usp=sharing)

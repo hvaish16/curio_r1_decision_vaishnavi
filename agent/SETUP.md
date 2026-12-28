@@ -27,4 +27,4 @@ Then open the folder in VS Code, sign in to GitHub Copilot and use Agent mode.
 Exported chat logs are in agent/logs/.
 
 ## Screen recording
-LINK HERE
+[LINK HERE](https://drive.google.com/file/d/18nQuQqsdAMJWdxJov_iFpy1bjif6MjQC/view?usp=sharing)
