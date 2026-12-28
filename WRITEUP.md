@@ -53,6 +53,12 @@ So I added test 5, where the locked door is also the most tempting one. With the
 - What it should have done: stopped and reported not found.
 - Why: it only recognises certain wordings.
 
+4. Saucer check never ran (fixed)
+- Input: "Find the cup next to the saucer and take a picture", with a cup next to a book.
+- What it did: took a picture of that cup.
+- What it should have done: kept looking.
+- Why: the code checked for "next to a saucer" but the goal says "next to saucer". My tests missed it. Claude found it.
+
 ## What I would try next
 - Add a list of synonyms, such as "kitchen" or "cooking area", with "avoid", "not enter" or "stay out", so it understands more wordings. The robot should work out which door leads to the kitchen from what it sees, not assume it's north.
 - Have memory keep a list of visited rooms and unchecked doors, instead of relying on a sentence.

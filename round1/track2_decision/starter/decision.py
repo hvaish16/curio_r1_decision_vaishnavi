@@ -407,7 +407,7 @@ def decide(instruction, current_observation, prior_experiences, current_run_memo
                 unknowns + ["whether the cup is next to a saucer"],
             )
 
-    relation_required = "next to a saucer" in mission["goal"] or "cup_next_to_saucer" in mission["required_evidence"]
+    relation_required = "saucer" in mission["goal"]
 
     matching_cups = []
     all_labels = {
